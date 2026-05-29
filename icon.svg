@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="brandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#34d399;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#059669;stop-opacity:1" />
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="512" height="512" rx="120" fill="#0f172a"/>
+
+  <!-- Centered Zap/Lightning Icon -->
+  <g transform="translate(0, 0)">
+      <!-- The Lightning Path -->
+      <!-- Adjusted path to be centered and look like the Lucide Zap icon -->
+      <path id="zapPath" 
+            d="M 280 40 L 90 290 H 260 L 230 472 L 420 220 H 250 L 280 40 Z" 
+            fill="none" 
+            stroke="url(#brandGrad)" 
+            stroke-width="24" 
+            stroke-linecap="round" 
+            stroke-linejoin="round" />
+
+      <!-- The Moving Dot -->
+      <circle r="14" fill="#ffffff" filter="url(#glow)">
+        <animateMotion dur="3s" repeatCount="indefinite" calcMode="linear">
+           <mpath href="#zapPath" />
+        </animateMotion>
+      </circle>
+  </g>
+</svg>

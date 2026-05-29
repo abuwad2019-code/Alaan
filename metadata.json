@@ -1,0 +1,8 @@
+{
+  "name": "Al_aan",
+  "description": "تطبيق تواصل فوري وآمن. لا سجلات، لا تخزين، تواصل للحظة الحالية فقط. مشفر تماماً.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}

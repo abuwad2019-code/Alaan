@@ -1,0 +1,175 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Almarai:wght@400;700;800&family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Lalezar&family=Reem+Kufi:wght@400;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Enable class-based dark mode */
+@layer base {
+  html {
+    background-color: theme('colors.brand.light');
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    transition: background-color 0.3s ease;
+  }
+  
+  html.dark {
+    background-color: theme('colors.brand.dark');
+  }
+
+  body {
+    background-color: transparent; 
+    color: theme('colors.brand.textDark');
+    overflow: hidden;
+    overscroll-behavior: none;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    font-family: theme('fontFamily.sans');
+    transition: color 0.3s ease;
+    
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  html.dark body {
+    color: theme('colors.brand.text');
+  }
+}
+
+/* Local Fonts Definition */
+@font-face {
+  font-family: 'Tajawal';
+  src: url('/fonts/Tajawal-Light.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Tajawal';
+  src: url('/fonts/Tajawal-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Tajawal';
+  src: url('/fonts/Tajawal-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Tajawal';
+  src: url('/fonts/Tajawal-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Tajawal';
+  src: url('/fonts/Tajawal-ExtraBold.ttf') format('truetype');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Animations */
+@keyframes infiniteScrollRight {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes shake {
+  0% { transform: translate(1px, 1px) rotate(0deg); }
+  10% { transform: translate(-1px, -2px) rotate(-1deg); }
+  20% { transform: translate(-3px, 0px) rotate(1deg); }
+  30% { transform: translate(3px, 2px) rotate(0deg); }
+  40% { transform: translate(1px, -1px) rotate(1deg); }
+  50% { transform: translate(-1px, 2px) rotate(-1deg); }
+  60% { transform: translate(-3px, 1px) rotate(0deg); }
+  70% { transform: translate(3px, 1px) rotate(-1deg); }
+  80% { transform: translate(-1px, -1px) rotate(1deg); }
+  90% { transform: translate(1px, 2px) rotate(0deg); }
+  100% { transform: translate(1px, -2px) rotate(-1deg); }
+}
+
+@keyframes siren {
+  0% { background-color: #ef4444; }
+  50% { background-color: #3b82f6; }
+  100% { background-color: #ef4444; }
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0) scale(0.5) rotate(0deg); opacity: 0; }
+  10% { opacity: 1; transform: translateY(-20px) scale(1.2) rotate(var(--tw-rotate, 0deg)); }
+  100% { transform: translateY(-400px) scale(1.5) rotate(var(--tw-rotate-end, 0deg)); opacity: 0; }
+}
+
+@layer utilities {
+  .pt-safe {
+    padding-top: env(safe-area-inset-top);
+  }
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .top-safe {
+    top: env(safe-area-inset-top);
+  }
+  .no-scrollbar {
+    &::-webkit-scrollbar { display: none; }
+    -ms-overflow-style: none; 
+    scrollbar-width: none;
+  }
+  .animate-shake {
+    animation: shake 0.5s infinite;
+  }
+  .animate-siren {
+    animation: siren 0.6s steps(2, jump-none) infinite;
+  }
+  .animate-float-up {
+    animation: floatUp 2.5s ease-in-out forwards;
+  }
+  .animate-spin-slow {
+    animation: spin 3s linear infinite;
+  }
+  .privacy-blur {
+    filter: blur(20px);
+    pointer-events: none;
+  }
+}
+
+.marquee-container {
+  overflow: hidden;
+  width: 100%;
+  position: relative;
+  direction: ltr; 
+  display: flex;
+  align-items: center;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: infiniteScrollRight 80s linear infinite;
+}
+
+.marquee-item {
+  direction: rtl;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  flex-shrink: 0;
+  padding-right: 2rem;
+}
+
+@media print {
+  html, body {
+    display: none !important;
+  }
+}

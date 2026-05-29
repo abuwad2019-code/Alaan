@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <script>
+      // Polyfill for globalThis (Chrome < 71, Android < 9)
+      if (typeof globalThis === 'undefined') {
+        (function() {
+          if (typeof global !== 'undefined') {
+            global.globalThis = global;
+          } else if (typeof self !== 'undefined') {
+            self.globalThis = self;
+          } else if (typeof window !== 'undefined') {
+            window.globalThis = window;
+          } else {
+            this.globalThis = this;
+          }
+        })();
+      }
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#0f172a" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="description" content="تطبيق تواصل فوري وآمن. لا سجلات، لا تخزين، تواصل للحظة الحالية فقط." />
+    <title>Ala’an</title>
+    
+    <style>
+      :root {
+        --bg-color: #f8fafc;
+        --text-color: #0f172a;
+      }
+      html.dark {
+        --bg-color: #0f172a;
+        --text-color: #f8fafc;
+      }
+      html, body {
+        background-color: var(--bg-color);
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+      }
+      #initial-loader {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background-color: var(--bg-color);
+        z-index: 9999;
+        transition: opacity 0.5s ease-out;
+      }
+      .loader-logo {
+        width: 80px;
+        height: 80px;
+        margin-bottom: 24px;
+        animation: pulse 2s infinite ease-in-out;
+      }
+      .loader-dots {
+        display: flex;
+        gap: 8px;
+      }
+      .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background-color: #10b981;
+        animation: bounce 1.4s infinite ease-in-out both;
+      }
+      .dot:nth-child(1) { animation-delay: -0.32s; }
+      .dot:nth-child(2) { animation-delay: -0.16s; }
+      
+      @keyframes pulse {
+        0%, 100% { transform: scale(1); opacity: 0.8; }
+        50% { transform: scale(1.1); opacity: 1; }
+      }
+      @keyframes bounce {
+        0%, 80%, 100% { transform: scale(0); }
+        40% { transform: scale(1.0); }
+      }
+    </style>
+
+    <script>
+      // Apply dark mode immediately to prevent flash
+      (function() {
+        try {
+          const settings = JSON.parse(localStorage.getItem('alaan_settings') || '{}');
+          const isDark = settings.isDark !== undefined ? settings.isDark : true; // Default to dark
+          if (isDark) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {
+          document.documentElement.classList.add('dark'); // Fallback to dark
+        }
+      })();
+    </script>
+    
+    <!-- PWA & Icons -->
+    <link rel="icon" type="image/svg+xml" href="/assets/icon-0T6hC_kW.svg" />
+    <link rel="apple-touch-icon" href="/assets/icon-0T6hC_kW.svg" />
+    <link rel="manifest" href="/assets/manifest-B_st7RwB.json" />
+
+    <script type="module" crossorigin src="/assets/index-iA4n8dSb.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/vendor-C54SvmPL.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-D0lspNK5.css">
+  </head>
+  <body>
+    <div id="initial-loader">
+      <img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20512%20512'%3e%3cdefs%3e%3clinearGradient%20id='brandGrad'%20x1='0%25'%20y1='0%25'%20x2='100%25'%20y2='100%25'%3e%3cstop%20offset='0%25'%20style='stop-color:%2334d399;stop-opacity:1'%20/%3e%3cstop%20offset='100%25'%20style='stop-color:%23059669;stop-opacity:1'%20/%3e%3c/linearGradient%3e%3cfilter%20id='glow'%20x='-50%25'%20y='-50%25'%20width='200%25'%20height='200%25'%3e%3cfeGaussianBlur%20stdDeviation='6'%20result='blur'%20/%3e%3cfeComposite%20in='SourceGraphic'%20in2='blur'%20operator='over'%20/%3e%3c/filter%3e%3c/defs%3e%3c!--%20Background%20--%3e%3crect%20width='512'%20height='512'%20rx='120'%20fill='%230f172a'/%3e%3c!--%20Centered%20Zap/Lightning%20Icon%20--%3e%3cg%20transform='translate(0,%200)'%3e%3c!--%20The%20Lightning%20Path%20--%3e%3c!--%20Adjusted%20path%20to%20be%20centered%20and%20look%20like%20the%20Lucide%20Zap%20icon%20--%3e%3cpath%20id='zapPath'%20d='M%20280%2040%20L%2090%20290%20H%20260%20L%20230%20472%20L%20420%20220%20H%20250%20L%20280%2040%20Z'%20fill='none'%20stroke='url(%23brandGrad)'%20stroke-width='24'%20stroke-linecap='round'%20stroke-linejoin='round'%20/%3e%3c!--%20The%20Moving%20Dot%20--%3e%3ccircle%20r='14'%20fill='%23ffffff'%20filter='url(%23glow)'%3e%3canimateMotion%20dur='3s'%20repeatCount='indefinite'%20calcMode='linear'%3e%3cmpath%20href='%23zapPath'%20/%3e%3c/animateMotion%3e%3c/circle%3e%3c/g%3e%3c/svg%3e" class="loader-logo" alt="Ala'an" />
+      <div class="loader-dots">
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+      </div>
+    </div>
+    <div id="root"></div>
+    <!-- Vite Entry Point -->
+  </body>
+</html>

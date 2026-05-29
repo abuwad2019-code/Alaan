@@ -1,0 +1,162 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User status and device information for paging.",
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["online", "offline", "busy"],
+          "description": "Current availability status of the user."
+        },
+        "deviceId": {
+          "type": "string",
+          "description": "Unique identifier for the user's device."
+        },
+        "lastSeen": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp of the last activity."
+        },
+        "fcmToken": {
+          "type": "string",
+          "description": "Firebase Cloud Messaging token for push notifications."
+        }
+      },
+      "required": ["status", "lastSeen"]
+    },
+    "Pager": {
+      "title": "Pager",
+      "description": "Active paging request between users.",
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["ringing", "accepted", "rejected", "delivered"],
+          "description": "Status of the paging request."
+        },
+        "senderId": {
+          "type": "string",
+          "description": "UID or identifier of the sender."
+        },
+        "sessionId": {
+          "type": "string",
+          "description": "Optional session ID for the proposed chat."
+        },
+        "timestamp": {
+          "type": "number",
+          "description": "Timestamp of the request."
+        }
+      },
+      "required": ["status", "senderId", "timestamp"]
+    },
+    "Session": {
+      "title": "Session",
+      "description": "WebRTC signaling session data.",
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "description": "Current status of the signaling session."
+        },
+        "createdAt": {
+          "type": "number",
+          "description": "Timestamp when the session was created."
+        },
+        "lastActive": {
+          "type": "number",
+          "description": "Timestamp of the last activity in the session."
+        },
+        "offer": {
+          "type": ["string", "object"],
+          "description": "Encrypted WebRTC offer."
+        },
+        "answer": {
+          "type": ["string", "object"],
+          "description": "Encrypted WebRTC answer."
+        },
+        "hostCandidates": {
+          "type": "array",
+          "items": { "type": ["string", "object"] },
+          "description": "List of encrypted host ICE candidates."
+        },
+        "guestCandidates": {
+          "type": "array",
+          "items": { "type": ["string", "object"] },
+          "description": "List of encrypted guest ICE candidates."
+        },
+        "relay": {
+          "type": "array",
+          "items": { "type": ["string", "object"] },
+          "description": "List of encrypted relay messages."
+        }
+      },
+      "required": ["status", "createdAt", "lastActive"]
+    },
+    "UserFeedback": {
+      "title": "UserFeedback",
+      "description": "Feedback from users to the developer.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "message": { "type": "string" },
+        "timestamp": { "type": "number" },
+        "deviceInfo": { "type": "string" },
+        "status": { "type": "string", "enum": ["new", "read", "replied"] }
+      },
+      "required": ["userId", "userName", "message", "timestamp", "status"]
+    },
+    "AdminConfig": {
+      "title": "AdminConfig",
+      "description": "Global application configuration.",
+      "type": "object",
+      "properties": {
+        "maintenanceMode": { "type": "boolean" },
+        "maintenanceMessage": { "type": "string" },
+        "forceUpdate": { "type": "boolean" },
+        "minVersion": { "type": "string" },
+        "activeId": { "type": "string", "description": "ID of the active remote config." }
+      }
+    },
+    "RemoteConfig": {
+      "title": "RemoteConfig",
+      "description": "Firebase configuration for a remote server.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "config": { "type": "object" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["id", "name", "config", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{hashedCode}": {
+      "schema": "User",
+      "description": "Stores user availability and device info."
+    },
+    "/pagers/{hashedCode}": {
+      "schema": "Pager",
+      "description": "Stores active paging signals."
+    },
+    "/sessions/{sessionId}": {
+      "schema": "Session",
+      "description": "Stores WebRTC signaling data for active sessions."
+    },
+    "/feedback/{feedbackId}": {
+      "schema": "UserFeedback",
+      "description": "Stores user feedback messages."
+    },
+    "/admin_config/{configId}": {
+      "schema": "AdminConfig",
+      "description": "Stores global app configuration like maintenance mode and active server ID."
+    },
+    "/remote_configs/{configId}": {
+      "schema": "RemoteConfig",
+      "description": "Stores alternative Firebase configurations for dynamic switching."
+    }
+  }
+}
